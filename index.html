@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <p class="caps" style="margin-top: calc(var(--fh) * 0.012)">Future Mobility Summit 2027</p>
     <span class="rule"></span>
     <p class="line serif" style="font-size: calc(var(--fh) * 0.04)">Emerging wireless, spectrum innovation, 5G evolution and connected mobility</p>
-    <p class="role" style="margin-top: calc(var(--fh) * 0.018)">Supported by IEEE Vehicular Technology Society</p>
+    <p class="role" style="margin-top: calc(var(--fh) * 0.018)">Supported by IEEE Vehicular Technology Society &nbsp;·&nbsp; Sponsorship of USD 1,500 approved</p>
     <p class="role" style="margin-top: calc(var(--fh) * 0.01)">Distinguished guests from IEEE VTS &nbsp;·&nbsp; IIT Delhi &nbsp;·&nbsp; Qualcomm &nbsp;·&nbsp; KriSemi</p>
   </div>
   <div class="blk left mid" id="bAdv">
@@ -118,6 +118,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     <span class="rule"></span>
     <p class="role">Webmaster</p>
     <p class="caps" style="margin-top: calc(var(--fh) * 0.012)">Chirag Sharma</p>
+  </div>
+  <div class="blk center bottom" id="bGlobe">
+    <p class="role">IEEE Vehicular Technology Society</p>
+    <span class="rule"></span>
+    <p class="line serif" style="font-size: calc(var(--fh) * 0.05)">Connecting the Mobile World</p>
+    <p class="role" style="margin-top: calc(var(--fh) * 0.018)">A global community of engineers in wireless and mobility</p>
+  </div>
+  <div class="blk center bottom" id="bWave">
+    <p class="line serif" style="font-size: calc(var(--fh) * 0.05)">Signals that connect people, vehicles and cities</p>
+    <p class="role" style="margin-top: calc(var(--fh) * 0.018)">Wireless &nbsp;·&nbsp; Spectrum &nbsp;·&nbsp; 5G &nbsp;·&nbsp; 6G</p>
+  </div>
+  <div class="blk center bottom" id="bCar">
+    <p class="line serif" style="font-size: calc(var(--fh) * 0.05)">The future moves on signals</p>
+    <span class="rule"></span>
+    <p class="role">Vehicular technology &nbsp;·&nbsp; Wireless communication &nbsp;·&nbsp; Connected mobility</p>
+  </div>
+  <div class="blk center bottom" id="bLaunch">
+    <p class="line serif" style="font-size: calc(var(--fh) * 0.05)">In the presence of our distinguished guests</p>
+    <span class="rule"></span>
+    <p class="role">The new website of IEEE VTS &nbsp;·&nbsp; KL University goes live</p>
   </div>
   <div class="blk center bottom" id="bLive">
     <p class="role">Now live</p>
@@ -155,7 +175,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   "use strict";
   const SITE_URL = "https://ieee-vts-site.vercel.app/";
   const NOGO = new URLSearchParams(location.search).has("nogo");
-  const PACE = 1.0;    // 1.0 ≈ 25 seconds from Launch to the site
+  const PACE = 1.0;    // film speed (1.0 ≈ 90 seconds in total). The 5-4-3-2-1 always runs in real seconds.
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const TEAM = [["Chairperson", "P. Sai Venkat Ramana"], ["Vice Chair", "P. Sudha Rani Patro"], ["Vice Chair", "Ch. Bala Yaswanth"], ["Secretary", "K. Gnana Deepika"], ["Treasurer", "N. Vamsi Surya"], ["Student Member", "Roshan Kumar"]];
@@ -358,6 +378,48 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   /* ---------- the film ---------- */
   let SH = null;
+  function canvasShape(draw, { width = 3.6, y = 0.2, fill = 0.9, col = [0.72, 0.9, 1], alpha = 0.8 } = {}) {
+    scratch.width = 1600; scratch.height = 700; sx.clearRect(0, 0, 1600, 700); sx.fillStyle = "#fff"; sx.strokeStyle = "#fff"; draw(sx);
+    const d = sx.getImageData(0, 0, 1600, 700).data, pts = []; let minX = 1e9, maxX = -1e9;
+    for (let yy = 0; yy < 700; yy += 2) for (let xx = 0; xx < 1600; xx += 2) if (d[(yy * 1600 + xx) * 4 + 3] > 120) { pts.push(xx, yy); minX = Math.min(minX, xx); maxX = Math.max(maxX, xx); }
+    const sc = width / Math.max(1, maxX - minX), p = new Float32Array(N * 3), c = new Float32Array(N * 4), on = Math.floor(N * fill);
+    for (let i = 0; i < N; i++) { if (i < on && pts.length) { const k = (Math.random() * (pts.length / 2)) | 0;
+        p[i * 3] = (pts[k * 2] - 800 + Math.random() * 2) * sc; p[i * 3 + 1] = -(pts[k * 2 + 1] - 350 + Math.random() * 2) * sc + y; p[i * 3 + 2] = (Math.random() - 0.5) * 0.1;
+        const v = 0.8 + Math.random() * 0.2; c[i * 4] = col[0] * v; c[i * 4 + 1] = col[1] * v; c[i * 4 + 2] = col[2] * v; c[i * 4 + 3] = alpha; } else dust(p, c, i); }
+    return { p, c };
+  }
+  function globe(R = 1.55, y = 0.3) {
+    const p = new Float32Array(N * 3), c = new Float32Array(N * 4);
+    for (let i = 0; i < N; i++) {
+      let th, ph, line = false;
+      if (i < N * 0.45) { const k = i % 9, ln = Math.random() * 6.283; if (Math.random() < 0.5) { ph = ((k + 1) / 10) * Math.PI; th = ln; } else { th = (k / 9) * Math.PI * 2; ph = Math.random() * Math.PI; } line = true; }
+      else if (i < N * 0.9) { const u = Math.random() * 2 - 1; ph = Math.acos(u); th = Math.random() * 6.283; }
+      else { dust(p, c, i); continue; }
+      p[i * 3] = R * Math.sin(ph) * Math.cos(th); p[i * 3 + 1] = R * Math.cos(ph) + y; p[i * 3 + 2] = R * Math.sin(ph) * Math.sin(th);
+      const v = line ? 1 : 0.55; c[i * 4] = 0.5 * v + 0.2; c[i * 4 + 1] = 0.82 * v + 0.1; c[i * 4 + 2] = 1; c[i * 4 + 3] = line ? 0.75 : 0.28;
+    }
+    return { p, c };
+  }
+  function waves(y = 0.35) {
+    const p = new Float32Array(N * 3), c = new Float32Array(N * 4), L = 7;
+    for (let i = 0; i < N; i++) {
+      if (i > N * 0.92) { dust(p, c, i); continue; }
+      const l = i % L, x = (Math.random() * 2 - 1) * 3.2, a = 0.42 + l * 0.07, k = 1.25 + l * 0.22, ph = l * 0.85;
+      p[i * 3] = x; p[i * 3 + 1] = Math.sin(x * k + ph) * a * (0.35 + 0.65 * Math.cos(x * 0.45)) + y + (Math.random() - 0.5) * 0.012; p[i * 3 + 2] = (l - 3) * 0.05;
+      const t = l / (L - 1); c[i * 4] = 0.2 + t * 0.7; c[i * 4 + 1] = 0.75 + t * 0.2; c[i * 4 + 2] = 1; c[i * 4 + 3] = 0.6;
+    }
+    return { p, c };
+  }
+  const carDraw = (g) => {
+    g.lineJoin = "round"; g.lineWidth = 16;
+    g.beginPath(); g.moveTo(170, 470); g.lineTo(230, 400); g.quadraticCurveTo(420, 360, 560, 350); g.lineTo(700, 250); g.quadraticCurveTo(800, 205, 960, 210);
+    g.lineTo(1100, 220); g.quadraticCurveTo(1200, 240, 1280, 340); g.lineTo(1400, 370); g.quadraticCurveTo(1450, 390, 1440, 470); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(720, 340); g.lineTo(790, 265); g.quadraticCurveTo(880, 240, 960, 245); g.lineTo(960, 340); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(1000, 340); g.lineTo(1000, 248); g.lineTo(1090, 255); g.quadraticCurveTo(1170, 280, 1220, 340); g.closePath(); g.stroke();
+    [[420, 475], [1190, 475]].forEach(([x, yy]) => { g.beginPath(); g.arc(x, yy, 82, 0, 6.283); g.stroke(); g.beginPath(); g.arc(x, yy, 34, 0, 6.283); g.fill(); });
+    g.lineWidth = 6; g.beginPath(); g.moveTo(60, 575); g.lineTo(1540, 575); g.stroke();
+    g.globalAlpha = 0.9; for (let k = 0; k < 4; k++) { g.lineWidth = 5; g.beginPath(); g.arc(1500, 300, 60 + k * 45, -0.6, 0.6); g.stroke(); }
+  };
   let G = {};
   function buildShapes() {
     const side = portrait ? 0 : 1.0, ph = portrait ? 1.6 : 2.55, py = portrait ? 1.05 : 0.05;
@@ -366,6 +428,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       galaxy: galaxy(),
       ieee: textShape(["IEEE VTS"], { size: 300, width: 3.4, y: 0.3 }),
       klu: textShape(["KL UNIVERSITY"], { size: 200, weight: 600, width: portrait ? 3.0 : 4.2, y: 0.35, spacing: 18 }),
+      globe: globe(portrait ? 0.95 : 0.95, portrait ? 0.75 : 0.4),
+      waves: waves(0.35),
+      car: canvasShape(carDraw, { width: portrait ? 3.0 : 4.2, y: 0.35, alpha: 0.85 }),
+      launch: textShape(["LAUNCH"], { size: 260, weight: 300, width: portrait ? 2.8 : 3.8, y: 0.35, spacing: 40 }),
       summit: textShape(["FUTURE", "MOBILITY"], { size: 190, weight: 700, width: portrait ? 2.6 : 3.2, y: 0.45, spacing: 10 }),
       advisor: photoShape($("#srcAdvisor"), { h: ph, x: side, y: py }),
       team: $$(".srcTeam").map((im) => photoShape(im, { h: ph, x: side, y: py })),
@@ -382,69 +448,97 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   function film() {
     const T = gsap.timeline({ paused: true });
     const ov = $("#ov");
-    const morph = (shape, at, { dur = 1.4, swirl = 0.5 } = {}) => {
+    const morph = (shape, at, { dur = 2.6, swirl = 0.6 } = {}) => {
       T.add(() => to(shape), at)
         .fromTo(P, { t: 0 }, { t: 1, duration: dur, ease: "none", immediateRender: false }, at)
         .fromTo(P, { swirl: 0 }, { keyframes: [{ swirl, duration: dur * 0.45, ease: "sine.out" }, { swirl: 0, duration: dur * 0.55, ease: "sine.in" }], immediateRender: false }, at);
     };
-    // particles build the face, then it resolves into the real photograph
     const photo = (src, at, hold) => {
       T.add(() => { ov.src = src; placeOverlay(); }, at - 0.05)
-        .fromTo(ov, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out", immediateRender: false }, at)
-        .to(ov, { opacity: 0, duration: 0.22, ease: "power2.in" }, at + hold);
+        .fromTo(ov, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out", immediateRender: false }, at)
+        .to(ov, { opacity: 0, duration: 0.4, ease: "power2.in" }, at + hold);
     };
+    const fly = (at) => T.fromTo(P, { camZ: 5 }, { keyframes: [{ camZ: 3.6, duration: 0.9, ease: "power2.in" }, { camZ: 5, duration: 1.4, ease: "power3.out" }], immediateRender: false }, at);
     T.add(() => { A.padStart(); A.hit(); }, 0);
-    T.fromTo(P, { camZ: 9, rotY: -0.6, rotX: 0.5 }, { camZ: 5, rotY: 0, rotX: 0, duration: 2.2, ease: "power2.inOut" }, 0);
-    morph(SH.ieee, 0.3, { dur: 1.5, swirl: 0.9 });
-    blkIn(T, "#bOpen", 1.0, 0.25); blkOut(T, "#bOpen", 2.2);
 
-    morph(SH.klu, 2.6, { dur: 1.3, swirl: 0.7 }); T.add(() => A.hit(), 2.6);
-    blkIn(T, "#bUni", 3.1, 0.25); blkOut(T, "#bUni", 5.2);
+    // opening: the galaxy, then IEEE VTS
+    T.fromTo(P, { camZ: 10, rotY: -0.8, rotX: 0.55 }, { camZ: 5, rotY: 0, rotX: 0, duration: 5, ease: "power2.inOut" }, 0);
+    morph(SH.ieee, 1.2, { dur: 3.4, swirl: 1.0 });
+    blkIn(T, "#bOpen", 3.6, 0.3); blkOut(T, "#bOpen", 6.4);
 
-    morph(SH.summit, 5.6, { dur: 1.3, swirl: 0.7 }); T.add(() => A.hit(), 5.6);
-    blkIn(T, "#bOcc", 6.0, 0.22); blkOut(T, "#bOcc", 8.3);
+    // a turning globe: Connecting the Mobile World
+    fly(7.0); morph(SH.globe, 7.0, { dur: 3, swirl: 0.8 }); T.add(() => A.hit(), 7.0);
+    T.to(P, { rotY: 1.8, rotX: 0.25, duration: 7.5, ease: "sine.inOut" }, 7.4);
+    blkIn(T, "#bGlobe", 8.8, 0.3); blkOut(T, "#bGlobe", 13.2);
+
+    // the university
+    T.to(P, { rotY: 0, rotX: 0, duration: 2.6, ease: "power2.inOut" }, 14.0);
+    morph(SH.klu, 14.0, { dur: 3, swirl: 0.8 }); T.add(() => A.hit(), 14.0);
+    blkIn(T, "#bUni", 15.8, 0.3); blkOut(T, "#bUni", 20.4);
+
+    // signals, then the occasion
+    morph(SH.waves, 21.2, { dur: 2.6, swirl: 0.6 }); T.add(() => A.soft(0), 21.2);
+    T.fromTo(P, { rotY: 0 }, { rotY: 0.15, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 21.2);
+    blkIn(T, "#bWave", 22.4, 0.3); blkOut(T, "#bWave", 25.6);
+    fly(26.2); morph(SH.summit, 26.2, { dur: 2.8, swirl: 0.8 }); T.add(() => A.hit(), 26.2);
+    blkIn(T, "#bOcc", 27.6, 0.25); blkOut(T, "#bOcc", 33.0);
+
+    // a car drawn in light
+    morph(SH.car, 33.8, { dur: 2.8, swirl: 0.7 }); T.add(() => A.soft(3), 33.8);
+    T.fromTo(P, { rotY: -0.25 }, { rotY: 0.2, duration: 6, ease: "sine.inOut", immediateRender: false }, 33.8);
+    blkIn(T, "#bCar", 35.4, 0.3); blkOut(T, "#bCar", 39.4);
 
     // the faculty advisor
-    T.to(P, { spin: 0, duration: 0.6 }, 8.4);
-    morph(SH.advisor, 8.6, { dur: 1.3, swirl: 1.0 }); T.add(() => A.hit(), 8.6);
-    photo($("#srcAdvisor").src, 9.75, 3.75);
-    blkIn(T, "#bAdv", 9.0, 0.22); blkOut(T, "#bAdv", 13.2);
+    T.to(P, { rotY: 0, spin: 0, duration: 1.2 }, 39.8);
+    morph(SH.advisor, 40.4, { dur: 3, swirl: 1.1 }); T.add(() => A.hit(), 40.4);
+    photo($("#srcAdvisor").src, 43.0, 7.2);
+    blkIn(T, "#bAdv", 41.2, 0.32); blkOut(T, "#bAdv", 50.0);
 
     // the team
-    blkIn(T, "#bTeam", 13.7, 0.2);
-    const names = $$("#teamSwap > div"), per = 0.85, srcs = $$(".srcTeam").map((i) => i.src);
+    blkIn(T, "#bTeam", 51.0, 0.25);
+    const names = $$("#teamSwap > div"), per = 2.4, srcs = $$(".srcTeam").map((i) => i.src);
     SH.team.forEach((s, i) => {
-      const at = 13.7 + i * per;
-      morph(s, at, { dur: 0.55, swirl: 0.4 });
-      photo(srcs[i], at + 0.42, per - 0.5);
+      const at = 51.0 + i * per;
+      morph(s, at, { dur: 1.3, swirl: 0.5 });
+      photo(srcs[i], at + 1.15, per - 1.55);
       T.add(() => A.soft(i), at)
-        .fromTo(names[i], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, at + 0.1)
-        .to(names[i], { opacity: 0, duration: 0.18 }, at + per - 0.12);
+        .fromTo(names[i], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at + 0.4)
+        .to(names[i], { opacity: 0, duration: 0.35 }, at + per - 0.3);
     });
-    const tTeam = 13.7 + SH.team.length * per;
-    blkOut(T, "#bTeam", tTeam - 0.1);
+    const tTeam = 51.0 + SH.team.length * per;
+    blkOut(T, "#bTeam", tTeam - 0.2);
 
     // the developer
-    morph(SH.dev, tTeam + 0.05, { dur: 0.9, swirl: 0.8 }); T.add(() => A.hit(), tTeam);
-    photo($("#srcDev").src, tTeam + 0.85, 1.25);
-    blkIn(T, "#bDev", tTeam + 0.3, 0.2); blkOut(T, "#bDev", tTeam + 2.0);
+    morph(SH.dev, tTeam + 0.4, { dur: 2.2, swirl: 0.9 }); T.add(() => A.hit(), tTeam + 0.4);
+    photo($("#srcDev").src, tTeam + 2.4, 4.2);
+    blkIn(T, "#bDev", tTeam + 1.0, 0.25); blkOut(T, "#bDev", tTeam + 6.0);
 
-    // 5 4 3 2 1
-    let t = tTeam + 2.45;
-    T.to(P, { spin: 0.1, duration: 1 }, t);
-    T.add(() => A.riser(2.5), t);
+    // the moment
+    let t = tTeam + 7.0;
+    T.to(P, { spin: 0.1, duration: 2 }, t);
+    fly(t); morph(SH.launch, t, { dur: 2.6, swirl: 1.0 }); T.add(() => A.hit(), t);
+    blkIn(T, "#bLaunch", t + 1.4, 0.3); blkOut(T, "#bLaunch", t + 4.6);
+    T.add(() => A.riser(5.8), t + 4.8);
+    T.add(() => {}, t + 5.6);
+    return T;
+  }
+  // the countdown runs in real seconds, whatever the film's pace
+  function countdown() {
+    const T = gsap.timeline();
     SH.nums.forEach((s, i) => {
-      const at = t + i * 0.5;
-      morph(s, at, { dur: 0.42, swirl: 1.2 });
-      T.add(() => A.beep(), at + 0.15).fromTo(P, { camZ: 5.35 }, { camZ: 5, duration: 0.45, ease: "power3.out" }, at);
+      const at = i * 1.0;
+      T.add(() => { to(s); A.beep(); }, at)
+        .fromTo(P, { t: 0 }, { t: 1, duration: 0.7, ease: "none", immediateRender: false }, at)
+        .fromTo(P, { swirl: 0 }, { keyframes: [{ swirl: 1.2, duration: 0.3, ease: "sine.out" }, { swirl: 0, duration: 0.4, ease: "sine.in" }], immediateRender: false }, at)
+        .fromTo(P, { camZ: 5.4 }, { camZ: 5, duration: 0.8, ease: "power3.out", immediateRender: false }, at);
     });
-    // the logo, then a burst of light into the site
-    t = t + 2.5;
-    morph(SH.logo, t, { dur: 0.7, swirl: 1.1 });
-    blkIn(T, "#bLive", t + 0.3, 0.15);
-    T.add(() => A.final(), t + 0.95)
-      .to(P, { burst: 1, camZ: 2.6, duration: 0.6, ease: "power3.in" }, t + 0.95)
-      .add(finish, t + 1.25);
+    T.add(() => { to(SH.logo); }, 5.0)
+      .fromTo(P, { t: 0 }, { t: 1, duration: 1.2, ease: "none", immediateRender: false }, 5.0)
+      .fromTo(P, { swirl: 0 }, { keyframes: [{ swirl: 1.1, duration: 0.5 }, { swirl: 0, duration: 0.7 }], immediateRender: false }, 5.0);
+    blkIn(T, "#bLive", 5.5, 0.2);
+    T.add(() => A.final(), 6.6)
+      .to(P, { burst: 1, camZ: 2.6, duration: 0.9, ease: "power3.in" }, 6.6)
+      .add(finish, 7.2);
     return T;
   }
 
@@ -459,7 +553,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     A.init(); if (A.ctx && A.ctx.state === "suspended") A.ctx.resume();
     gsap.to("#hint", { opacity: 0, duration: 0.6 });
     story = film();
-    gsap.timeline({ onComplete: () => { $("#idle").style.display = "none"; story.timeScale(PACE).play(); } })
+    gsap.timeline({ onComplete: () => { $("#idle").style.display = "none"; story.eventCallback("onComplete", () => { countdown(); }); story.timeScale(PACE).play(); } })
       .to("#play .ring", { scale: 0.9, duration: 0.15 }).to("#play .ring", { scale: 1, background: "#f3f3f1", duration: 0.3 })
       .to("#idle .stack > *", { opacity: 0, y: -8, duration: 0.7, ease: "power2.in", stagger: 0.05 }, 0.2)
       .to(P, { swirl: 0.3, duration: 0.8, yoyo: true, repeat: 1 }, 0);
